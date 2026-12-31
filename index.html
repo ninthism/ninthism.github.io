@@ -989,7 +989,7 @@ function routineBlock(k,label){
       :'<div class="tiny muted">Nothing here yet. Add your first step.</div>'}</div></div>`;
 }
 function moonShift(m){ const f=m.frac; return `${(1-f)*100}%`; }
-function greet(){ const h=new Date().getHours(); return h<5?'Still awake':h<12?'Good morning':h<18?'Good afternoon':'Good evening'; }
+function greet(){ const h=new Date().getHours(); var stillAwakeQ={ar:'ما زلتِ مستيقظة؟',fr:'Encore éveillée ?',es:'¿Aún despierta?',pt:'Ainda acordada?',ja:'まだ起きている？',zh:'还醒着吗？',ko:'아직 깨어 있나요?',it:'Ancora sveglia?',tr:'Hâlâ uyanık mısın?',de:'Noch wach?'}; var gl=(function(){try{return localStorage.getItem('ninthism-lang')||'en';}catch(e){return 'en';}})(); if(h<5) return gl==='en'?'Still awake?':(stillAwakeQ[gl]||'Still awake?'); return h<12?'Good morning':h<18?'Good afternoon':'Good evening'; }
 function esc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function screenGoals(){
