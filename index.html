@@ -4279,7 +4279,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
   document.addEventListener('click',function(e){
     var pin=e.target&&e.target.closest?e.target.closest('#langPill'):null;
     if(pin){ e.preventDefault(); e.stopPropagation(); openLangSheet(); return; }
-    var b=e.target&&e.target.closest?e.target.closest('[data-lang]'):null;
+    var b=e.target&&e.target.closest?e.target.closest('button[data-lang]'):null;
     if(!b) return; e.preventDefault(); e.stopPropagation();
     setAppLang(b.dataset.lang); closeSheet();
   },true);
