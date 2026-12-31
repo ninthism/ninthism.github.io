@@ -4362,9 +4362,9 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
   function DE_PHASE(s){ return s==='New moon'?'Neumond':s==='Full moon'?'Vollmond':s==='First quarter'?'Erstes Viertel':s==='Last quarter'?'Letztes Viertel':s; }
   var DE_RULES=[
     [/^(New moon|First quarter|Full moon|Last quarter) \u00b7 (\d+)% lit$/, function(m){ return DE_PHASE(m[1])+' \u00b7 '+m[2]+' % hell'; }],
-    [/^(New moon|First quarter|Full moon|Last quarter) (\d+) (\S+)$/, function(m){ return DE_PHASE(m[1])+' '+m[2]+' '+tokenPass(m[3]); }],
+    [/^(New moon|First quarter|Full moon|Last quarter) (\d+\.?) (\S+)$/, function(m){ return DE_PHASE(m[1])+' '+m[2]+' '+tokenPass(m[3]); }],
     [/^(New moon|First quarter|Full moon|Last quarter)$/, function(m){ return DE_PHASE(m[1]); }],
-    [/^(\d+)% lit \u00b7 new moon (\d+) (\S+) \u00b7 full moon (\d+) (\S+)$/, function(m){ return m[1]+' % hell \u00b7 Neumond '+m[2]+' '+tokenPass(m[3])+' \u00b7 Vollmond '+m[4]+' '+tokenPass(m[5]); }],
+    [/^(\d+)% lit \u00b7 new moon (\d+\.?) (\S+) \u00b7 full moon (\d+\.?) (\S+)$/, function(m){ return m[1]+' % hell \u00b7 Neumond '+m[2]+' '+tokenPass(m[3])+' \u00b7 Vollmond '+m[4]+' '+tokenPass(m[5]); }],
     [/^(\d+) goals? \u00b7 (\d+) on the proof wall \u00b7 (\d+) signs \u00b7 (\d+) what I want \u00b7 (\d+) letting go$/, function(m){ return m[1]+' Ziele \u00b7 '+m[2]+' an der Beweiswand \u00b7 '+m[3]+' Zeichen \u00b7 '+m[4]+' was ich will \u00b7 '+m[5]+' losgelassen'; }],
     [/^(\d+) numbers? kept \u00b7 the one that follows you is (\d+) \((\d+)\u00d7\)$/, function(m){ return m[1]+' Zahlen behalten \u00b7 die, die dir folgt, ist '+m[2]+' ('+m[3]+'\u00d7)'; }],
     [/^(\d+) of 4 done( \u00b7 (\d+)-day streak)?$/, function(m){ return m[1]+' von 4 erledigt'+(m[3]? ' \u00b7 '+m[3]+'-Tage-Serie':''); }],
@@ -4375,7 +4375,8 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     [/^(\d+) of (\d+) today( \u00b7 day (.+))?$/, function(m){ return m[1]+' von '+m[2]+' heute'+(m[4]? ' \u00b7 Tag '+m[4]:''); }],
     [/^(\d+) of (\d+)$/, function(m){ return m[1]+' von '+m[2]; }],
     [/^(\d+) taps$/, function(m){ return m[1]+' Ber\u00fchrungen'; }],
-    [/^(\d+) pages?$/, function(m){ return m[1]+' Seiten'; }],
+    [/^(\d+) page$/, function(m){ return m[1]+' Seite'; }],
+    [/^(\d+) pages$/, function(m){ return m[1]+' Seiten'; }],
     [/^(\d+) days? ago$/, function(m){ return 'vor '+m[1]+' Tagen'; }],
     [/^(\d+) days? from today$/, function(m){ return m[1]+' Tage ab heute'; }],
     [/^(\d+) released$/, function(m){ return m[1]+' losgelassen'; }],
