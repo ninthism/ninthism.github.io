@@ -5134,6 +5134,83 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
  try{ new MutationObserver(paint).observe(document.body,{childList:true,subtree:true}); }catch(e){}
  setTimeout(paint,600); setTimeout(paint,1800);
 })();
+</script><script>/*CALM*/(function(){
+ var T={
+  "Breathe":{"ar":"تنفّسي","fr":"Respire","es":"Respira","pt":"Respira","ja":"呼吸","zh":"呼吸","ko":"숨 쉬기","it":"Respira","tr":"Nefes al","de":"Atme"},
+  "In":{"ar":"شهيق","fr":"Inspire","es":"Inhala","pt":"Inspira","ja":"吸って","zh":"吸气","ko":"들이쉬기","it":"Inspira","tr":"Al","de":"Ein"},
+  "Hold":{"ar":"احبسي","fr":"Retiens","es":"Sostén","pt":"Segura","ja":"止めて","zh":"屏住","ko":"멈추기","it":"Trattieni","tr":"Tut","de":"Halten"},
+  "Out":{"ar":"زفير","fr":"Expire","es":"Exhala","pt":"Expira","ja":"吐いて","zh":"呼气","ko":"내쉬기","it":"Espira","tr":"Ver","de":"Aus"},
+  "You are alright.":{"ar":"إنتِ بخير.","fr":"Tu vas bien.","es":"Estás bien.","pt":"Estás bem.","ja":"大丈夫。","zh":"你很好。","ko":"괜찮아요.","it":"Stai bene.","tr":"İyisin.","de":"Dir geht es gut."},
+  "Nothing is required of you right now.":{"ar":"مطلوب منك حاجة واحدة: نفس.","fr":"Rien ne t’est demandé maintenant.","es":"Ahora no se te pide nada.","pt":"Nada te é pedido agora.","ja":"今、何も求められていない。","zh":"此刻，你不需要做什么。","ko":"지금 아무것도 하지 않아도 돼요.","it":"Adesso non ti è chiesto nulla.","tr":"Şu an senden bir şey istenmiyor.","de":"Jetzt wird nichts von dir verlangt."},
+  "Close":{"ar":"إغلاق","fr":"Fermer","es":"Cerrar","pt":"Fechar","ja":"閉じる","zh":"关闭","ko":"닫기","it":"Chiudi","tr":"Kapat","de":"Schließen"}
+ };
+ function lang(){ try{ return localStorage.getItem('ninthism-lang')||'en'; }catch(e){ return 'en'; } }
+ function t(s){ var l=lang(); if(l==='en') return s; return (T[s]&&T[s][l])||s; }
+ function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+ var ov=null, timers=[], audio=null;
+ function clearAll(){ timers.forEach(function(x){ clearTimeout(x); clearInterval(x); }); timers=[]; if(audio){ try{ audio.pause(); }catch(e){} audio=null; } }
+ function close(){ clearAll(); if(ov){ ov.remove(); ov=null; } }
+ function takes(){
+   return new Promise(function(res){
+     try{
+       var r=indexedDB.open('ninthism-voice',1);
+       r.onupgradeneeded=function(){ var d=r.result; if(!d.objectStoreNames.contains('takes')) d.createObjectStore('takes',{keyPath:'id'}); };
+       r.onsuccess=function(){ var d=r.result; var tx=d.transaction('takes','readonly'); var q=tx.objectStore('takes').getAll();
+         q.onsuccess=function(){ res((q.result||[]).sort(function(a,b){ return (b.at||0)-(a.at||0); })); }; q.onerror=function(){ res([]); }; };
+       r.onerror=function(){ res([]); };
+     }catch(e){ res([]); }
+   });
+ }
+ function playVoice(){
+   takes().then(function(list){
+     if(!list.length||!list[0].blob) return;
+     try{ var u=URL.createObjectURL(list[0].blob); audio=new Audio(u); audio.volume=0.9; audio.play().catch(function(){}); }catch(e){}
+   });
+ }
+ function start(){
+   close();
+   ov=el('div'); ov.id='calmOv';
+   ov.style.cssText='position:fixed;inset:0;z-index:360;background:radial-gradient(120% 80% at 50% 0%,#f6e7df,#f3ded6 55%,#efd3cb);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;opacity:0;transition:opacity 900ms ease';
+   var ring=el('div'); ring.style.cssText='width:210px;height:210px;border-radius:50%;border:1px solid rgba(140,60,50,.28);display:flex;align-items:center;justify-content:center;position:relative';
+   var fill=el('div'); fill.style.cssText='position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(160,70,60,.22),rgba(160,70,60,.04) 70%);transform:scale(.55);transition:transform 4s cubic-bezier(.4,0,.6,1)';
+   var word=el('div',null,t('Breathe')); word.style.cssText='position:relative;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d3b32;opacity:.9';
+   ring.appendChild(fill); ring.appendChild(word);
+   var line=el('div',null,''); line.style.cssText='margin-top:26px;max-width:22ch;font-size:17px;line-height:1.7;color:#5c3a33;min-height:52px;transition:opacity 800ms ease';
+   var hint=el('div',null,t('Close')); hint.style.cssText='margin-top:38px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a5a50;opacity:.6';
+   ov.appendChild(ring); ov.appendChild(line); ov.appendChild(hint);
+   document.body.appendChild(ov);
+   requestAnimationFrame(function(){ ov.style.opacity='1'; });
+   ov.addEventListener('click',close);
+   var phase=0; // 0 in 4s, 1 hold 4s, 2 out 6s
+   function setPhase(p){
+     if(!ov) return;
+     if(p===0){ word.textContent=t('In'); fill.style.transition='transform 4s cubic-bezier(.4,0,.6,1)'; fill.style.transform='scale(1)'; }
+     if(p===1){ word.textContent=t('Hold'); }
+     if(p===2){ word.textContent=t('Out'); fill.style.transition='transform 6s cubic-bezier(.4,0,.6,1)'; fill.style.transform='scale(.55)'; }
+   }
+   setPhase(0);
+   function cycle(){
+     if(!ov) return;
+     setPhase(0); timers.push(setTimeout(function(){ setPhase(1); },4000));
+     timers.push(setTimeout(function(){ setPhase(2); },8000));
+     timers.push(setTimeout(function(){ cycle(); },14000));
+   }
+   cycle();
+   timers.push(setTimeout(function(){ if(ov){ line.style.opacity='1'; line.textContent=t('You are alright.'); } },9000));
+   timers.push(setTimeout(function(){ if(ov){ line.textContent=t('Nothing is required of you right now.'); } },24000));
+   timers.push(setTimeout(function(){ playVoice(); },13000));
+   timers.push(setTimeout(function(){ close(); },60000));
+ }
+ function pill(){
+   if(document.getElementById('calmPill')) return;
+   var b=el('button',null,t('Breathe')); b.id='calmPill'; b.setAttribute('aria-label',t('Breathe'));
+   b.style.cssText='position:fixed;right:14px;bottom:86px;z-index:120;border:1px solid rgba(140,60,50,.22);background:rgba(250,247,248,.82);backdrop-filter:blur(6px);color:#7d3b32;font-family:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(120,60,50,.10);cursor:pointer;opacity:.9';
+   b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); start(); };
+   document.body.appendChild(b);
+ }
+ try{ new MutationObserver(pill).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+ setTimeout(pill,600); setTimeout(pill,2000);
+})();
 </script></body>
 </html>
 <script src="fb.js?v=1"></script>
