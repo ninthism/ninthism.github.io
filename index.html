@@ -4154,7 +4154,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     if(l==='en'||DICT[l]){ try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     if(window.__ND&&window.__ND[l]){ DICT[l]=window.__ND[l]; try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     var sc=document.createElement('script');
-    sc.src='i18n-'+l+'.js?v=3';
+    sc.src='i18n-'+l+'.js?v=4';
     sc.async=true;
     sc.onload=function(){ try{ if(window.__ND&&window.__ND[l]) DICT[l]=window.__ND[l]; }catch(e){} try{window.__langReady=true;}catch(e){} cb&&cb(); };
     sc.onerror=function(){ try{window.__langReady=true;}catch(e){} cb&&cb(); };
