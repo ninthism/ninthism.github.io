@@ -4154,7 +4154,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     if(l==='en'||DICT[l]){ try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     if(window.__ND&&window.__ND[l]){ DICT[l]=window.__ND[l]; try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     var sc=document.createElement('script');
-    sc.src='i18n-'+l+'.js?v=6';
+    sc.src='i18n-'+l+'.js?v=7';
     sc.async=true;
     sc.onload=function(){ try{ if(window.__ND&&window.__ND[l]) DICT[l]=window.__ND[l]; }catch(e){} try{window.__langReady=true;}catch(e){} cb&&cb(); };
     sc.onerror=function(){ try{window.__langReady=true;}catch(e){} cb&&cb(); };
@@ -4447,9 +4447,10 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
       if(L!=='en'&&dict()){
         var p=n.parentElement, auto=false;
         try{ auto=!!(p&&p.closest('[dir=auto]')); }catch(e){}
-        if(auto){ var k=t.trim(); var d=dict();
-          if(d&&d[k]!==undefined){ nt=t.replace(k,d[k]); }
-          else { var RL2=RULES[L]||[]; for(var ri=0;ri<RL2.length;ri++){ var mm=k.match(RL2[ri][0]); if(mm&&RL2[ri][1]){ nt=t.replace(k,RL2[ri][1](mm)); break; } } }
+        if(auto){ var k=t.trim(); var d=dict(); var done=false;
+          if(d&&d[k]!==undefined){ nt=t.replace(k,d[k]); done=true; }
+          if(!done){ var RL2=RULES[L]||[]; for(var ri=0;ri<RL2.length;ri++){ var mm=k.match(RL2[ri][0]); if(mm&&RL2[ri][1]){ nt=t.replace(k,RL2[ri][1](mm)); done=true; break; } } }
+          if(!done){ var dynA=trDyn(k); if(dynA!==null) nt=t.replace(k,dynA); }
         } else { nt=tr(t); }
       }
       if(nt!==n.nodeValue) n.nodeValue=nt;
