@@ -1937,7 +1937,7 @@ function openBingoSheet(i){
   const b=bingoData(); const c=b.cells[i]||{t:'',done:false}; BED=i;
   openSheet(`<h2>Square ${i+1}</h2><p class="sub">One thing you want in 2027.</p>
     <textarea class="field" id="bText" dir="auto" autocorrect="off" spellcheck="false" placeholder="Write it here">${esc(c.t||'')}</textarea>
-    <div style="margin-top:12px"><button class="btn" data-act="bSave">Save</button></div>
+    <div style="margin-top:12px"><button class="btn" data-act="bSaveCell">Save</button></div>
     <div class="chip-row" style="margin-top:10px">
       <button class="chip" data-act="bDone">${c.done?'Not done yet':'Mark done'}</button>
       <button class="chip" data-act="bSwap">Swap with an idea</button>
@@ -2426,8 +2426,8 @@ document.addEventListener('click',e=>{
     <div style="margin-top:14px"><button class="btn" data-act="lockOff">Turn the lock off</button></div>
     <div style="height:10px"></div><button class="btn ghost" data-act="closeSheet">Keep it on</button>`); return; }
   if(act==='bcell'){ openBingoSheet(+t.dataset.i); return; }
-  if(act==='bSave'){ const el=document.querySelector('#bText'); const b=bingoData();
-    b.cells[BED]=Object.assign({},b.cells[BED],{t:el?el.value.trim():''}); save(); closeSheet(); render(); return; }
+  if(act==='bSaveCell'){ const el=document.querySelector('#bText'); const b=bingoData();
+    b.cells[BED]=Object.assign({},b.cells[BED],{t:el?el.value.trim():''}); save(); closeSheet(); render(); toast('Saved'); return; }
   if(act==='bDone'){ const b=bingoData(); b.cells[BED]=Object.assign({},b.cells[BED],{done:!b.cells[BED].done});
     save(); render(); openBingoSheet(BED); return; }
   if(act==='bSwap'){ const b=bingoData(); const used=b.cells.map(c=>(c.t||'').toLowerCase());
