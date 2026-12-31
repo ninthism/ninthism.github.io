@@ -4978,6 +4978,162 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
    e.preventDefault(); e.stopPropagation(); window.openLibrary();
  },true);
 })();
+</script><script>/*ACCT*/(function(){
+ var KEY='AIzaSyACf1JVSx-aU9lC80SfzLzwEF8Q8ESeZJ8';
+ var LANGS=['ar','fr','es','pt','ja','zh','ko','it','tr','de'];
+ var T={
+  "Your account":{"ar":"حسابك","fr":"Ton compte","es":"Tu cuenta","pt":"A tua conta","ja":"あなたのアカウント","zh":"你的账户","ko":"내 계정","it":"Il tuo account","tr":"Hesabın","de":"Dein Konto"},
+  "Create account":{"ar":"أنشئي حسابًا","fr":"Créer un compte","es":"Crear cuenta","pt":"Criar conta","ja":"アカウントを作成","zh":"创建账户","ko":"계정 만들기","it":"Crea un account","tr":"Hesap oluştur","de":"Konto erstellen"},
+  "Sign in":{"ar":"تسجيل الدخول","fr":"Se connecter","es":"Iniciar sesión","pt":"Entrar","ja":"サインイン","zh":"登录","ko":"로그인","it":"Accedi","tr":"Giriş yap","de":"Anmelden"},
+  "Your name":{"ar":"اسمك","fr":"Ton nom","es":"Tu nombre","pt":"O teu nome","ja":"名前","zh":"你的名字","ko":"이름","it":"Il tuo nome","tr":"Adın","de":"Dein Name"},
+  "Email":{"ar":"البريد الإلكتروني","fr":"E-mail","es":"Correo","pt":"Email","ja":"メール","zh":"邮箱","ko":"이메일","it":"Email","tr":"E-posta","de":"E-Mail"},
+  "Password":{"ar":"كلمة السر","fr":"Mot de passe","es":"Contraseña","pt":"Palavra-passe","ja":"パスワード","zh":"密码","ko":"비밀번호","it":"Password","tr":"Şifre","de":"Passwort"},
+  "Repeat password":{"ar":"أعيدي كلمة السر","fr":"Répète le mot de passe","es":"Repite la contraseña","pt":"Repete a palavra-passe","ja":"パスワードをもう一度","zh":"再输一次密码","ko":"비밀번호 확인","it":"Ripeti la password","tr":"Şifreyi tekrar yaz","de":"Passwort wiederholen"},
+  "Those two passwords are not the same.":{"ar":"كلمتا السر غير متطابقتين.","fr":"Les deux mots de passe ne sont pas identiques.","es":"Las dos contraseñas no son iguales.","pt":"As duas palavras-passe não são iguais.","ja":"二つのパスワードが一致しません。","zh":"两次输入的密码不一样。","ko":"두 비밀번호가 같지 않아요.","it":"Le due password non sono uguali.","tr":"İki şifre aynı değil.","de":"Die beiden Passwörter stimmen nicht überein."},
+  "That email already has an account. Sign in instead.":{"ar":"البريد ده عليه حساب بالفعل. سجّلي الدخول بدل كده.","fr":"Cet e-mail a déjà un compte. Connecte-toi plutôt.","es":"Ese correo ya tiene una cuenta. Mejor inicia sesión.","pt":"Esse email já tem conta. Entra em vez disso.","ja":"このメールはすでに登録されています。サインインしてください。","zh":"这个邮箱已经有账户了，请直接登录。","ko":"이 이메일은 이미 계정이 있어요. 로그인해 주세요.","it":"Questa email ha già un account. Accedi.","tr":"Bu e-postanın hesabı var. Giriş yap.","de":"Diese E-Mail hat schon ein Konto. Melde dich an."},
+  "Please write your name.":{"ar":"اكتبي اسمك.","fr":"Écris ton nom.","es":"Escribe tu nombre.","pt":"Escreve o teu nome.","ja":"名前を入力してください。","zh":"请写下你的名字。","ko":"이름을 적어 주세요.","it":"Scrivi il tuo nome.","tr":"Adını yaz.","de":"Schreib deinen Namen."},
+  "That email does not look right.":{"ar":"البريد مش مظبوط.","fr":"Cet e-mail ne semble pas correct.","es":"Ese correo no parece correcto.","pt":"Esse email não parece certo.","ja":"メールの形が正しくないようです。","zh":"这个邮箱看起来不对。","ko":"이메일 형식이 올바르지 않아요.","it":"Questa email non sembra giusta.","tr":"Bu e-posta doğru görünmüyor.","de":"Diese E-Mail sieht nicht richtig aus."},
+  "The password needs at least six characters.":{"ar":"كلمة السر لازم ٦ حروف على الأقل.","fr":"Le mot de passe doit faire au moins six caractères.","es":"La contraseña necesita al menos seis caracteres.","pt":"A palavra-passe precisa de pelo menos seis caracteres.","ja":"パスワードは6文字以上にしてください。","zh":"密码至少需要六个字符。","ko":"비밀번호는 여섯 자 이상이어야 해요.","it":"La password deve avere almeno sei caratteri.","tr":"Şifre en az altı karakter olmalı.","de":"Das Passwort braucht mindestens sechs Zeichen."},
+  "Welcome":{"ar":"أهلًا بيك","fr":"Bienvenue","es":"Bienvenida","pt":"Bem-vinda","ja":"ようこそ","zh":"欢迎","ko":"환영해요","it":"Benvenuta","tr":"Hoş geldin","de":"Willkommen"},
+  "Your first goal":{"ar":"هدفك الأول","fr":"Ton premier objectif","es":"Tu primer objetivo","pt":"O teu primeiro objetivo","ja":"最初の目標","zh":"你的第一个目标","ko":"첫 번째 목표","it":"Il tuo primo obiettivo","tr":"İlk hedefin","de":"Dein erstes Ziel"},
+  "Write the first goal":{"ar":"اكتبي أول هدف","fr":"Écrire le premier objectif","es":"Escribir el primer objetivo","pt":"Escrever o primeiro objetivo","ja":"最初の目標を書く","zh":"写下第一个目标","ko":"첫 목표 적기","it":"Scrivi il primo obiettivo","tr":"İlk hedefi yaz","de":"Das erste Ziel schreiben"},
+  "Not now":{"ar":"مش دلوقتي","fr":"Pas maintenant","es":"Ahora no","pt":"Agora não","ja":"今はしない","zh":"现在不用","ko":"나중에","it":"Non ora","tr":"Şimdi değil","de":"Nicht jetzt"},
+  "Something went wrong. Try again.":{"ar":"حصلت مشكلة. جرّبي تاني.","fr":"Quelque chose n’a pas marché. Réessaie.","es":"Algo salió mal. Inténtalo otra vez.","pt":"Algo falhou. Tenta outra vez.","ja":"うまくいきませんでした。もう一度。","zh":"出了点问题，再试一次。","ko":"문제가 생겼어요. 다시 해 주세요.","it":"Qualcosa è andato storto. Riprova.","tr":"Bir şeyler ters gitti. Tekrar dene.","de":"Etwas ist schiefgelaufen. Versuch es noch einmal."},
+  "Your email or password is not right.":{"ar":"البريد أو كلمة السر مش صح.","fr":"Ton e-mail ou ton mot de passe n’est pas correct.","es":"Tu correo o contraseña no son correctos.","pt":"O teu email ou palavra-passe não estão certos.","ja":"メールかパスワードが正しくありません。","zh":"邮箱或密码不正确。","ko":"이메일이나 비밀번호가 맞지 않아요.","it":"Email o password non corretti.","tr":"E-posta ya da şifre doğru değil.","de":"E-Mail oder Passwort stimmt nicht."},
+  "Signed in as":{"ar":"مسجّلة باسم","fr":"Connectée comme","es":"Sesión de","pt":"Sessão de","ja":"ログイン中","zh":"已登录","ko":"로그인 계정","it":"Accesso come","tr":"Giriş yapıldı","de":"Angemeldet als"},
+  "Sign out":{"ar":"تسجيل الخروج","fr":"Se déconnecter","es":"Cerrar sesión","pt":"Sair","ja":"サインアウト","zh":"退出登录","ko":"로그아웃","it":"Esci","tr":"Çıkış yap","de":"Abmelden"}
+ };
+ function lang(){ try{ return localStorage.getItem('ninthism-lang')||'en'; }catch(e){ return 'en'; } }
+ function t(s){ var l=lang(); if(l==='en') return s; return (T[s]&&T[s][l])||s; }
+ function S(){ try{ return (0,eval)('S'); }catch(e){ return {}; } }
+ function save(){ try{ (0,eval)('save()'); }catch(e){} }
+ function render(){ try{ (0,eval)('render()'); }catch(e){} }
+ function toast(m){ try{ (0,eval)('toast')(m); }catch(e){} }
+ function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+ var wrap=null;
+ function close(){ if(wrap){ wrap.remove(); wrap=null; } }
+ function field(label,type,id,dir){
+   var d=el('div'); d.style.marginTop='14px';
+   var l=el('div','caps',label); d.appendChild(l);
+   var i=el('input'); i.className='field'; i.id=id; i.type=type||'text';
+   i.setAttribute('dir',dir||'auto'); i.autocapitalize='none'; i.autocomplete=(type==='password')?'new-password':'on';
+   i.style.cssText='width:100%;margin-top:6px;padding:12px;border-radius:12px';
+   d.appendChild(i); return d;
+ }
+ function msg(id){ var m=el('div','tiny', ''); m.id=id; m.style.cssText='margin-top:10px;color:#a03a3a;min-height:16px'; return m; }
+ function api(path,body){
+   return fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+path+'?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,body:j}; }); });
+ }
+ function shell(inner){
+   close();
+   wrap=el('div'); wrap.style.cssText='position:fixed;inset:0;z-index:340;background:var(--bg,#faf7f8);overflow:auto';
+   var box=el('div'); box.style.cssText='padding:24px 20px 90px;max-width:520px;margin:0 auto';
+   box.innerHTML=inner; wrap.appendChild(box); document.body.appendChild(wrap); return box;
+ }
+ function openCreate(){
+   var box=shell('<div style="display:flex;align-items:flex-start;gap:10px"><h1 style="margin:0;font-size:30px;flex:1">'+t('Create account')+'</h1><button class="btn small ghost" data-ac="close" style="padding:8px 14px">'+t('Not now')+'</button></div>');
+   box.appendChild(field(t('Your name'),'text','acName'));
+   box.appendChild(field(t('Email'),'email','acMail'));
+   box.appendChild(field(t('Password'),'password','acPass'));
+   box.appendChild(field(t('Repeat password'),'password','acPass2'));
+   box.appendChild(msg('acMsg'));
+   var go=el('button','btn',''); go.textContent=t('Create account'); go.style.cssText='width:100%;margin-top:18px';
+   go.onclick=submitCreate; box.appendChild(go);
+   var alt=el('button','btn small ghost',t('Sign in')); alt.style.marginTop='12px';
+   alt.onclick=openSignIn; box.appendChild(alt);
+   setTimeout(function(){ var i=document.getElementById('acName'); if(i) i.focus(); },200);
+ }
+ function submitCreate(){
+   var name=(document.getElementById('acName')||{}).value||'';
+   var mail=((document.getElementById('acMail')||{}).value||'').trim();
+   var p1=(document.getElementById('acPass')||{}).value||'';
+   var p2=(document.getElementById('acPass2')||{}).value||'';
+   var m=document.getElementById('acMsg');
+   function say(s){ if(m) m.textContent=s; }
+   if(!name.trim()) return say(t('Please write your name.'));
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return say(t('That email does not look right.'));
+   if(p1.length<6) return say(t('The password needs at least six characters.'));
+   if(p1!==p2) return say(t('Those two passwords are not the same.'));
+   say('');
+   api('signUp',{email:mail,password:p1,returnSecureToken:true}).then(function(res){
+     if(!res.ok){
+       var code=(res.body&&res.body.error&&res.body.error.message)||'';
+       if(code==='EMAIL_EXISTS') return say(t('That email already has an account. Sign in instead.'));
+       return say(t('Something went wrong. Try again.'));
+     }
+     var s=S(); s.account={name:name.trim(),email:mail,uid:res.body.localId,idToken:res.body.idToken,refreshToken:res.body.refreshToken,at:Date.now()};
+     save(); welcome(s.account.name);
+   }).catch(function(){ say(t('Something went wrong. Try again.')); });
+ }
+ function welcome(name){
+   var box=shell('<h1 style="margin:0;font-size:34px;line-height:1.25">'+t('Welcome')+', '+String(name).replace(/</g,'&lt;')+'</h1>'
+     +'<div class="caps" style="margin-top:22px">'+t('Your first goal')+'</div>'
+     +'<div class="tiny muted" style="margin-top:8px">'+t('Write the first goal')+'</div>');
+   var b=el('button','btn',t('Write the first goal')); b.style.cssText='width:100%;margin-top:20px';
+   b.onclick=function(){ close(); try{ (0,eval)('nav("goals")'); }catch(e){} };
+   box.appendChild(b);
+   var skip=el('button','btn small ghost',t('Not now')); skip.style.marginTop='12px';
+   skip.onclick=function(){ close(); render(); };
+   box.appendChild(skip);
+ }
+ function openSignIn(){
+   var box=shell('<div style="display:flex;align-items:flex-start;gap:10px"><h1 style="margin:0;font-size:30px;flex:1">'+t('Sign in')+'</h1><button class="btn small ghost" data-ac="close" style="padding:8px 14px">'+t('Not now')+'</button></div>');
+   box.appendChild(field(t('Email'),'email','siMail'));
+   box.appendChild(field(t('Password'),'password','siPass'));
+   box.appendChild(msg('siMsg'));
+   var go=el('button','btn',t('Sign in')); go.style.cssText='width:100%;margin-top:18px';
+   go.onclick=function(){
+     var mail=((document.getElementById('siMail')||{}).value||'').trim();
+     var pw=(document.getElementById('siPass')||{}).value||'';
+     var m=document.getElementById('siMsg');
+     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ if(m) m.textContent=t('That email does not look right.'); return; }
+     api('signInWithPassword',{email:mail,password:pw,returnSecureToken:true}).then(function(res){
+       if(!res.ok){ if(m) m.textContent=t('Your email or password is not right.'); return; }
+       var s=S(); s.account={name:(s.account&&s.account.name)||mail.split('@')[0],email:mail,uid:res.body.localId,idToken:res.body.idToken,refreshToken:res.body.refreshToken,at:Date.now()};
+       save(); close(); render(); toast(t('Signed in as')+' '+mail);
+     }).catch(function(){ if(m) m.textContent=t('Something went wrong. Try again.'); });
+   };
+   box.appendChild(go);
+   var alt=el('button','btn small ghost',t('Create account')); alt.style.marginTop='12px';
+   alt.onclick=openCreate; box.appendChild(alt);
+ }
+ function card(){
+   var s=S();
+   var c=el('div','card tight'); c.id='acctCard'; c.style.marginTop='14px';
+   var caps=el('div','caps',t('Your account')); c.appendChild(caps);
+   if(s.account&&s.account.email){
+     var who=el('div','said', s.account.name||s.account.email); who.style.marginTop='8px'; c.appendChild(who);
+     var em=el('div','tiny muted', s.account.email); c.appendChild(em);
+     var out=el('button','btn small ghost',t('Sign out')); out.style.marginTop='12px';
+     out.onclick=function(){ var st=S(); delete st.account; save(); render(); toast(t('Sign out')); };
+     c.appendChild(out);
+   } else {
+     var b1=el('button','btn small',t('Create account')); b1.style.marginTop='10px';
+     b1.onclick=openCreate; c.appendChild(b1);
+     var b2=el('button','btn small ghost',t('Sign in')); b2.style.marginTop='10px'; b2.style.marginLeft='8px';
+     b2.onclick=openSignIn; c.appendChild(b2);
+   }
+   return c;
+ }
+ function paint(){
+   try{
+     var v=document.getElementById('view'); if(!v) return;
+     var cur=(0,eval)('view');
+     if(cur!=='data'){ var old=document.getElementById('acctCard'); if(old) old.remove(); return; }
+     if(document.getElementById('acctCard')) return;
+     var h1=v.querySelector('h1');
+     var c=card();
+     if(h1&&h1.nextSibling) v.insertBefore(c,h1.nextSibling); else v.appendChild(c);
+   }catch(e){}
+ }
+ document.addEventListener('click',function(e){
+   var b=e.target.closest?e.target.closest('[data-ac="close"]'):null; if(!b) return;
+   e.preventDefault(); close();
+ },true);
+ try{ new MutationObserver(paint).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+ setTimeout(paint,600); setTimeout(paint,1800);
+})();
 </script></body>
 </html>
 <script src="fb.js?v=1"></script>
