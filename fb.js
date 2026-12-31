@@ -118,16 +118,25 @@
     }
     return '<div class="card" id="fbCard"><div class="caps">Account</div><div style="margin-top:8px">'+box+'</div></div>';
   }
+  var painting=false, lastHtml='';
   function paintCard(){
+    if(painting) return;
     try{
       var v=el('view'); if(!v) return;
       var cur=(typeof view!=='undefined')?view:'';
       if(cur!=='data') return;
+      var html=cardHtml();
+      if(html===lastHtml && el('fbCard')) return;
+      painting=true;
       var old=el('fbCard'); if(old) old.remove();
-      var w=document.createElement('div'); w.innerHTML=cardHtml();
+      var w=document.createElement('div'); w.innerHTML=html;
+      var node=w.firstElementChild;
+      if(node) node.setAttribute('data-h',String(html.length));
       var first=v.querySelector('.card');
-      if(first&&first.parentNode===v) v.insertBefore(w.firstElementChild, first); else v.appendChild(w.firstElementChild);
+      if(first&&first.parentNode===v) v.insertBefore(node, first); else v.appendChild(node);
+      lastHtml=html;
     }catch(e){}
+    setTimeout(function(){ painting=false; },0);
   }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   window.openFbSheet=function(){
@@ -176,7 +185,7 @@
     }
   },true);
   document.addEventListener('DOMContentLoaded',function(){
-    try{ var v=el('view'); if(v) new MutationObserver(paintCard).observe(v,{childList:true}); }catch(e){}
+    try{ var v=el('view'); if(v) new MutationObserver(function(){ setTimeout(paintCard,0); }).observe(v,{childList:true}); }catch(e){}
     hookSave(); paintCard();
   });
   setTimeout(function(){ hookSave(); paintCard(); },1200);
