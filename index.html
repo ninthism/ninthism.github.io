@@ -4812,8 +4812,10 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
 </script><script>/*VOICE2*/(function(){
   var LANGS=['ar','fr','es','pt','ja','zh','ko','it','tr','de'];
   function lang(){ try{ return localStorage.getItem('ninthism-lang')||'en'; }catch(e){ return 'en'; } }
+  var INLINE={'Play the list':{ar:'شغّلي القائمة',fr:'Lire la liste',es:'Reproducir la lista',pt:'Reproduzir a lista',ja:'リストを再生',zh:'播放列表',ko:'목록 재생',it:'Riproduci la lista',tr:'Listeyi çal',de:'Liste abspielen'}};
   function T(s){
     var l=lang(); if(l==='en') return s;
+    try{ if(INLINE[s]&&INLINE[s][l]) return INLINE[s][l]; }catch(e){}
     try{ var d=window.__ND&&window.__ND[l]; if(d&&d[s]) return d[s]; }catch(e){}
     return s;
   }
