@@ -4154,7 +4154,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     if(l==='en'||DICT[l]){ try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     if(window.__ND&&window.__ND[l]){ DICT[l]=window.__ND[l]; try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     var sc=document.createElement('script');
-    sc.src='i18n-'+l+'.js?v=4';
+    sc.src='i18n-'+l+'.js?v=5';
     sc.async=true;
     sc.onload=function(){ try{ if(window.__ND&&window.__ND[l]) DICT[l]=window.__ND[l]; }catch(e){} try{window.__langReady=true;}catch(e){} cb&&cb(); };
     sc.onerror=function(){ try{window.__langReady=true;}catch(e){} cb&&cb(); };
@@ -4400,7 +4400,20 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     return changed?out:s;
   }
   var SEARCH_MSG={"ar": "أشياء كتبتِها: الأهداف وتوكيداتها، حائط الدليل، الإشارات، ما أريد، الترك، اليوميات، إجاباتك صباحًا ومساءً، ما تم، التجلي الفوري، التوكيدات، ملاحظات الرؤية وأرقام الملائكة.", "fr": "choses que tu as écrites : les objectifs et leurs affirmations, le mur des preuves, les signes, ce que je veux, le lâcher-prise, le journal, tes réponses du matin et du soir, déjà fait, la manifestation instantanée, les affirmations, les notes de vision et les nombres angéliques.", "es": "cosas que has escrito: los objetivos y sus afirmaciones, el muro de pruebas, las señales, lo que quiero, soltar, el diario, tus respuestas de la mañana y de la noche, ya hecho, manifestación instantánea, afirmaciones, notas de visión y números angélicos.", "pt": "coisas que escreveste: os objetivos e as suas afirmações, o muro de provas, os sinais, o que quero, deixar ir, o diário, as tuas respostas da manhã e da noite, já feito, manifestação instantânea, afirmações, notas de visão e números angelicais.", "ja": "件：目標とそのアファメーション、証の壁、サイン、欲しいもの、手放すこと、ジャーナル、朝と夜の答え、すでにできたこと、即時のマニフェステーション、アファメーション、ビジョンのメモ、エンジェルナンバー。", "zh": "项你写下的内容：目标和它们的肯定语、证据墙、迹象、我想要的、放下、日记、早晚的回答、已完成、即时显化、肯定语、愿景笔记和天使数字。", "ko": "개: 목표와 그 확언, 증거의 벽, 사인, 내가 원하는 것, 놓아주기, 저널, 아침과 밤의 답, 이미 이룬 것, 즉각적인 현실화, 확언, 비전 노트, 엔젤 넘버.", "it": "cose che hai scritto: gli obiettivi e le loro affermazioni, il muro delle prove, i segni, ciò che voglio, lasciar andare, il diario, le tue risposte del mattino e della sera, già fatto, manifestazione istantanea, affermazioni, note di visione e numeri angelici.", "tr": "şey yazdın: hedefler ve olumlamaları, kanıt duvarı, işaretler, istediğim, bırakmak, günlük, sabah ve gece cevapların, zaten oldu, anında tezahür, olumlamalar, vizyon notları ve melek sayıları.", "de": "Dinge, die du geschrieben hast: die Ziele und ihre Affirmationen, die Beweiswand, die Zeichen, was ich will, Loslassen, das Tagebuch, deine Antworten am Morgen und am Abend, schon geschehen, sofortige Manifestation, Affirmationen, Visionsnotizen und Engelszahlen."};
+  var TPL={"saved": {"ar": "محفوظ {x}", "fr": "Enregistré {x}", "es": "Guardado {x}", "pt": "Guardado {x}", "ja": "{x} に保存", "zh": "已保存 {x}", "ko": "{x}에 저장됨", "it": "Salvato {x}", "tr": "Kaydedildi {x}", "de": "Gespeichert {x}"}, "next": {"ar": "التالي: {x}", "fr": "Ensuite : {x}", "es": "Siguiente: {x}", "pt": "A seguir: {x}", "ja": "次: {x}", "zh": "接下来：{x}", "ko": "다음: {x}", "it": "Poi: {x}", "tr": "Sırada: {x}", "de": "Als Nächstes: {x}"}, "nothing": {"ar": "لا شيء بعد عن “{x}”.", "fr": "Rien encore pour « {x} ».", "es": "Todavía nada para «{x}».", "pt": "Ainda nada para «{x}».", "ja": "「{x}」はまだありません。", "zh": "还没有“{x}”的内容。", "ko": "“{x}”에 대한 내용이 아직 없어요.", "it": "Ancora niente per «{x}».", "tr": "“{x}” için henüz bir şey yok.", "de": "Noch nichts für „{x}“."}, "wrotecame": {"ar": "كتبتِ هذا قبل نحو {x} أشهر · وقد تحقق.", "fr": "Tu as écrit ça il y a environ {x} mois · et c’est arrivé.", "es": "Escribiste esto hace unos {x} meses · y se cumplió.", "pt": "Escreveste isto há cerca de {x} meses · e aconteceu.", "ja": "これを約{x}か月前に書きました · そして叶いました。", "zh": "这是你大约{x}个月前写的 · 而且它成真了。", "ko": "약 {x}개월 전에 쓴 글 · 그리고 이루어졌어요.", "it": "L’hai scritto circa {x} mesi fa · ed è successo.", "tr": "Bunu yaklaşık {x} ay önce yazdın · ve gerçekleşti.", "de": "Du hast das vor etwa {x} Monaten geschrieben · und es ist passiert."}};
+  function tplFill(t,x){ return t.replace('{x}',x); }
+  function trDyn(s){
+    var T=TPL[lang()]; if(!T) return null;
+    var m;
+    if((m=/^Saved (.+)$/.exec(s))) return tplFill(T.saved,m[1]);
+    if((m=/^Next: (.+)$/.exec(s))) return tplFill(T.next,m[1]);
+    if((m=/^Nothing yet for \u201c(.+)\u201d\.$/.exec(s))) return tplFill(T.nothing,m[1]);
+    if((m=/^You wrote this about (\d+) months? ago \u00b7 and it came true\.$/.exec(s))) return tplFill(T.wrotecame,m[1]);
+    return null;
+  }
   function tr(s){
+    var dyn=trDyn(s.trim()); if(dyn!==null) return s.replace(s.trim(),dyn);
+
     if(/^\d+ things you have written: /.test(s.trim())&&SEARCH_MSG[lang()]){ var m0=s.trim().match(/^(\d+) /); return s.replace(s.trim(), m0[1]+' '+SEARCH_MSG[lang()]); }
 
     var d=dict(); if(!d) return s;
