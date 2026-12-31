@@ -4971,11 +4971,14 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
      +'<button class="btn small ghost" data-lib="close" style="padding:8px 14px">'+T('Close')+'</button></div>';
    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">';
    all().forEach(function(c){
-     h+='<div data-lib="open" data-id="'+c.id+'" style="position:relative;border-radius:16px;overflow:hidden;height:112px;cursor:pointer;'+coverStyle(c.id)+'">'
+     h+='<div data-lib="open" data-id="'+c.id+'" style="cursor:pointer">'
+      +'<div style="position:relative;border-radius:16px;overflow:hidden;height:112px;'+coverStyle(c.id)+'">'
       +(COVERS[c.id]?'<div style="position:absolute;inset:0;background:'+scrim(c.id)+'"></div>':'')
       +(mono()?'<img src="'+mono()+'" alt="" style="position:absolute;right:8px;bottom:4px;height:46px;opacity:.18;pointer-events:none">':'')
-      +'<div style="position:absolute;left:10px;right:10px;bottom:9px"><div style="font-family:var(--display);font-size:17px;line-height:1.2;color:'+(COVERS[c.id]?'#fff':'#43231f')+'">'+lab(c)+'</div>'
-      +'<div style="font-size:10px;letter-spacing:.1em;opacity:.75;color:'+(COVERS[c.id]?'#fff':'#43231f')+';margin-top:2px">'+c.lines.length+' '+T('affirmations')+'</div></div></div>';
+      +'</div>'
+      +'<div style="margin-top:7px;font-size:14px;line-height:1.3;color:#43231f">'+lab(c)+'</div>'
+      +'<div style="font-size:10.5px;opacity:.6;color:#43231f;margin-top:1px">'+c.lines.length+' '+T('affirmations')+'</div>'
+      +'</div>';
    });
    h+='</div>';
    return h;
