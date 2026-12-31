@@ -4523,7 +4523,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
       var h=document.querySelector('.top'); if(h) new MutationObserver(function(){ addPill(); queue(); }).observe(h,{childList:true});
     }catch(e){}
     var _lds=Date.prototype.toLocaleDateString, _lts=Date.prototype.toLocaleTimeString;
-    Date.prototype.toLocaleDateString=function(l,o){ var ll=l; if(lang()!=='en'&&(!l||/^en/i.test(String(l)))) ll=LOC[lang()]; return _lds.call(this, ll||undefined, o); };
+    Date.prototype.toLocaleDateString=function(l,o){ var ll=l; var s=String(l||'').toLowerCase(); if(lang()!=='en'&&s!=='en-ca'&&(!l||/^en/i.test(String(l)))) ll=LOC[lang()]; return _lds.call(this, ll||undefined, o); };
     Date.prototype.toLocaleTimeString=function(l,o){ var ll=l; if(lang()!=='en'&&(!l||/^en/i.test(String(l)))) ll=LOC[lang()]; return _lts.call(this, ll||undefined, o); };
     setTimeout(translateAll,200); setTimeout(translateAll,900);
   }
@@ -4732,7 +4732,38 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
   setTimeout(addBtns,400); setTimeout(addBtns,1200);
 
 })();
-</script></body>
+</script><script>/*KEYFIX*/(function(){
+  try{
+    function p2(n){ return (n<10?'0':'')+n; }
+    function iso(k){
+      var m;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(k)) return k;
+      if((m=/^(\d{4})[.\/](\d{1,2})[.\/](\d{1,2})$/.exec(k))) return m[1]+'-'+p2(+m[2])+'-'+p2(+m[3]);
+      if((m=/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})$/.exec(k))){ var a=+m[1],b=+m[2],y=+m[3],d,mo;
+        if(a>12&&b<=12){ d=a; mo=b; } else if(b>12&&a<=12){ d=b; mo=a; } else { d=a; mo=b; }
+        if(mo<1||mo>12||d<1||d>31) return null;
+        return y+'-'+p2(mo)+'-'+p2(d); }
+      return null;
+    }
+    var S=(0,eval)('S'); if(!S||typeof S!=='object') return;
+    var n=0;
+    (function walk(o,depth){
+      if(!o||typeof o!=='object'||depth>5) return;
+      if(Object.prototype.toString.call(o)==='[object Array]'){ for(var i=0;i<o.length;i++) walk(o[i],depth+1); return; }
+      Object.keys(o).forEach(function(k){
+        var v=o[k]; var nk=iso(k);
+        if(nk&&nk!==k){
+          if(!Object.prototype.hasOwnProperty.call(o,nk)){ o[nk]=v; delete o[k]; n++; }
+          else if(typeof v==='number'&&typeof o[nk]==='number'){ o[nk]=o[nk]+v; delete o[k]; n++; }
+          else { delete o[k]; n++; }
+        }
+        walk(v,depth+1);
+      });
+    })(S,0);
+    if(n){ try{ (0,eval)('save()'); }catch(e){} try{ if(typeof render==='function') render(); }catch(e){} }
+    window.__keyfix=n;
+  }catch(e){ window.__keyfix='ERR '+e.message; }
+})();</script></body>
 </html>
 <script src="fb.js?v=1"></script>
 <script>/*AFFCOUNT*/(function(){
