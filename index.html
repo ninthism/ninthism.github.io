@@ -4144,9 +4144,9 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
   
   
   var DICT={};
-  var LANGS=[['en','English'],['ar','\u0627\u0644\u0639\u0631\u0628\u064a\u0629'],['fr','Fran\u00e7ais'],['es','Espa\u00f1ol'],['pt','Portugu\u00eas'],['ja','\u65e5\u672c\u8a9e'],['zh','\u4e2d\u6587'],['ko','\ud55c\uad6d\uc5b4']];
-  var SHORT={en:'EN',ar:'AR',fr:'FR',es:'ES',pt:'PT',ja:'JA',zh:'\u4e2d',ko:'\ud55c'};
-  var LOC={en:'en-GB',ar:'ar-EG-u-nu-latn',fr:'fr-FR',es:'es-ES',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR'};
+  var LANGS=[['en','English'],['ar','\u0627\u0644\u0639\u0631\u0628\u064a\u0629'],['fr','Fran\u00e7ais'],['es','Espa\u00f1ol'],['pt','Portugu\u00eas'],['ja','\u65e5\u672c\u8a9e'],['zh','\u4e2d\u6587'],['ko','\ud55c\uad6d\uc5b4'],['it','Italiano']];
+  var SHORT={en:'EN',ar:'AR',fr:'FR',es:'ES',pt:'PT',ja:'JA',zh:'\u4e2d',ko:'\ud55c',it:'IT'};
+  var LOC={en:'en-GB',ar:'ar-EG-u-nu-latn',fr:'fr-FR',es:'es-ES',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR',it:'it-IT'};
   var SKIP='textarea,input,script,style,.a-field,.user-text,#langPill';
   function lang(){ try{ return localStorage.getItem('ninthism-lang')||'en'; }catch(e){ return 'en'; } }
   function dict(){ var l=lang(); if(DICT[l]) return DICT[l]; try{ if(window.__ND&&window.__ND[l]){ DICT[l]=window.__ND[l]; return DICT[l]; } }catch(e){} return null; }
@@ -4306,7 +4306,30 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
   JA_RULES.push([/^Square (\d+)$/, function(m){ return 'マス '+m[1]; }]);
   ZH_RULES.push([/^Square (\d+)$/, function(m){ return '\u7b2c '+m[1]+' \u683c'; }]);
   KO_RULES.push([/^Square (\d+)$/, function(m){ return m[1]+'\ubc88 \uce78'; }]);
-  var RULES={ar:AR_RULES,fr:FR_RULES,es:ES_RULES,pt:PT_RULES,ja:JA_RULES,zh:ZH_RULES,ko:KO_RULES};
+  var IT_RULES=[
+    [/^(\d+)% lit \u00b7 new moon (\d+) (\S+) \u00b7 full moon (\d+) (\S+)$/, function(m){ return m[1]+'% illuminato \u00b7 luna nuova '+m[2]+' '+tokenPass(m[3])+' \u00b7 luna piena '+m[4]+' '+tokenPass(m[5]); }],
+    [/^(\d+) goals? \u00b7 (\d+) on the proof wall \u00b7 (\d+) signs \u00b7 (\d+) what I want \u00b7 (\d+) letting go$/, function(m){ return m[1]+' obiettivi \u00b7 '+m[2]+' sulle prove \u00b7 '+m[3]+' segni \u00b7 '+m[4]+' ci\u00f2 che voglio \u00b7 '+m[5]+' lasciati andare'; }],
+    [/^(\d+) numbers? kept \u00b7 the one that follows you is (\d+) \((\d+)\u00d7\)$/, function(m){ return m[1]+' numeri conservati \u00b7 quello che ti segue \u00e8 '+m[2]+' ('+m[3]+'\u00d7)'; }],
+    [/^(\d+) of 4 done( \u00b7 (\d+)-day streak)?$/, function(m){ return m[1]+' di 4 fatti'+(m[3]? ' \u00b7 serie di '+m[3]+' giorni':''); }],
+    [/^(\d+) of 55 repeats today$/, function(m){ return m[1]+' di 55 ripetizioni oggi'; }],
+    [/^(\d+) of 3 written$/, function(m){ return m[1]+' di 3 scritti'; }],
+    [/^(\d+) of (\d+) done$/, function(m){ return m[1]+' di '+m[2]+' fatti'; }],
+    [/^(\d+) of (\d+) written$/, function(m){ return m[1]+' di '+m[2]+' scritti'; }],
+    [/^(\d+) of (\d+) today( \u00b7 day (.+))?$/, function(m){ return m[1]+' di '+m[2]+' oggi'+(m[4]? ' \u00b7 giorno '+m[4]:''); }],
+    [/^(\d+) of (\d+)$/, function(m){ return m[1]+' di '+m[2]; }],
+    [/^(\d+) taps$/, function(m){ return m[1]+' tocchi'; }],
+    [/^(\d+) page$/, function(m){ return m[1]+' pagina'; }],
+    [/^(\d+) pages$/, function(m){ return m[1]+' pagine'; }],
+    [/^(\d+) days? ago$/, function(m){ return m[1]+' giorni fa'; }],
+    [/^(\d+) days? from today$/, function(m){ return m[1]+' giorni da oggi'; }],
+    [/^(\d+) released$/, function(m){ return m[1]+' lasciati andare'; }],
+    [/^(\d+) intentions? open$/, function(m){ return m[1]+' intenzioni aperte'; }],
+    [/^You wrote this about (\d+) months? ago\.$/, function(m){ return 'L\u2019hai scritto circa '+m[1]+' mesi fa.'; }],
+    [/^(\d+)s of (\d+)$/, function(m){ return m[1]+'s di '+m[2]; }],
+    [/^(\d+)s$/, function(m){ return m[1]+'s'; }],
+    [/^(\d+) \u00b7 (.*)$/, function(m){ return m[1]+' \u00b7 '+tr(m[2]); }]
+  ];
+  var RULES={ar:AR_RULES,fr:FR_RULES,es:ES_RULES,pt:PT_RULES,ja:JA_RULES,zh:ZH_RULES,ko:KO_RULES,it:IT_RULES};
   var TOKENS=null;
   function tokenize(){
     if(TOKENS) return TOKENS;
