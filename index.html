@@ -5300,6 +5300,113 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
    p.style.display=busy?'none':'';
  },700);
 })();
+</script><script>/*REF*/(function(){
+ var PROJ='ninthism-777', KEY='AIzaSyACf1JVSx-aU9lC80SfzLzwEF8Q8ESeZJ8';
+ var T={
+  "Invite a friend":{"ar":"اعزمي صاحبة","fr":"Inviter une amie","es":"Invitar a una amiga","pt":"Convidar uma amiga","ja":"友達を招待","zh":"邀请朋友","ko":"친구 초대","it":"Invita un’amica","tr":"Bir arkadaşını davet et","de":"Eine Freundin einladen"},
+  "friends":{"ar":"صديقات","fr":"amies","es":"amigas","pt":"amigas","ja":"人","zh":"位朋友","ko":"명","it":"amiche","tr":"arkadaş","de":"Freundinnen"},
+  "of":{"ar":"من","fr":"sur","es":"de","pt":"de","ja":"／","zh":"／","ko":"／","it":"di","tr":"/","de":"von"},
+  "Your link is copied.":{"ar":"لينك الدعوة اتنسخ.","fr":"Ton lien est copié.","es":"Tu enlace está copiado.","pt":"O teu link está copiado.","ja":"リンクをコピーしました。","zh":"邀请链接已复制。","ko":"링크를 복사했어요.","it":"Il tuo link è copiato.","tr":"Bağlantın kopyalandı.","de":"Dein Link ist kopiert."},
+  "Three friends, and a session made only for you unlocks.":{"ar":"تلات صديقات، ويفتح لك جلسة معمولة لك وحدك.","fr":"Trois amies, et une séance faite pour toi se débloque.","es":"Tres amigas, y se desbloquea una sesión hecha solo para ti.","pt":"Três amigas, e desbloqueia-se uma sessão feita só para ti.","ja":"友達が3人になったら、あなただけのセッションが開く。","zh":"三位朋友，就解锁一场只为你做的疗愈。","ko":"친구 세 명이면 당신만을 위한 세션이 열려요.","it":"Tre amiche, e si sblocca una sessione fatta solo per te.","tr":"Üç arkadaş, ve sadece sana özel bir seans açılır.","de":"Drei Freundinnen, und eine Sitzung nur für dich wird frei."},
+  "Unlocked":{"ar":"اتفتحت","fr":"Débloquée","es":"Desbloqueada","pt":"Desbloqueada","ja":"解放","zh":"已解锁","ko":"열렸어요","it":"Sbloccata","tr":"Açıldı","de":"Freigeschaltet"}
+ };
+ function lang(){ try{ return localStorage.getItem('ninthism-lang')||'en'; }catch(e){ return 'en'; } }
+ function t(s){ var l=lang(); if(l==='en') return s; return (T[s]&&T[s][l])||s; }
+ function S(){ try{ return (0,eval)('S'); }catch(e){ return {}; } }
+ function save(){ try{ (0,eval)('save()'); }catch(e){} }
+ function render(){ try{ (0,eval)('render()'); }catch(e){} }
+ function toast(m){ try{ (0,eval)('toast')(m); }catch(e){} }
+ function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+ function base(){ return 'https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents'; }
+ function auth(){ var a=S().account; return a&&a.idToken?a:null; }
+ function codeFor(uid){
+   var al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', h=0, out='';
+   for(var i=0;i<uid.length;i++){ h=(h*31+uid.charCodeAt(i))>>>0; }
+   var n=h;
+   for(var j=0;j<6;j++){ out+=al[n%al.length]; n=Math.floor(n/al.length)+h%7; }
+   return out;
+ }
+ function put(path,fields,docId){
+   var a=auth(); if(!a) return Promise.reject('noauth');
+   var body={fields:{}};
+   Object.keys(fields).forEach(function(k){ var v=fields[k];
+     if(typeof v==='string') body.fields[k]={stringValue:v};
+     else if(typeof v==='number') body.fields[k]={integerValue:String(v)};
+     else if(typeof v==='boolean') body.fields[k]={booleanValue:v};
+     else if(v&&v.mapValue) body.fields[k]=v;
+   });
+   var url=base()+'/'+path+(docId?('?documentId='+encodeURIComponent(docId)):'');
+   var method=docId?'POST':'PATCH';
+   return fetch(url,{method:method,headers:{'Content-Type':'application/json','Authorization':'Bearer '+a.idToken},body:JSON.stringify(body)}).then(function(r){ return r.json(); });
+ }
+ function ensureProfile(){
+   var s=S(), a=s.account; if(!a||!a.uid) return;
+   if(!s.inviteCode){ s.inviteCode=codeFor(a.uid); save(); }
+   put('codes/'+s.inviteCode,{uid:a.uid}).catch(function(){});
+   put('users/'+a.uid,{name:a.name||'',email:a.email||'',inviteCode:s.inviteCode,invitedBy:s.invitedBy||'',goalCount:(s.goals||[]).length,reward:{mapValue:{fields:{kind:{stringValue:'subliminal'},unlocked:{booleanValue:false}}}}});
+ }
+ function captureInvite(){
+   try{
+     var m=location.search.match(/[?&]invite=([A-Za-z0-9]{4,12})/);
+     if(m){ var s=S(); s.pendingInvite=m[1].toUpperCase(); save(); }
+   }catch(e){}
+ }
+ function claimInvite(){
+   var s=S(); if(!s.account||!s.pendingInvite) return;
+   var code=s.pendingInvite;
+   fetch(base()+'/codes/'+code+'?key='+KEY).then(function(r){ return r.json(); }).then(function(j){
+     var uid=j&&j.fields&&j.fields.uid&&j.fields.uid.stringValue;
+     if(!uid||uid===s.account.uid) return;
+     s.invitedBy=uid; save();
+     put('referrals/'+s.account.uid,{inviterUid:uid,code:code,counted:false});
+   }).catch(function(){});
+ }
+ function markCounted(){
+   var s=S(), a=s.account; if(!a) return;
+   var goals=(s.goals||[]).length; if(goals<1) return;
+   put('users/'+a.uid,{goalCount:goals}).then(function(){ return put('referrals/'+a.uid,{counted:true}); }).catch(function(){});
+ }
+ function countFriends(cb){
+   var a=auth(); if(!a){ cb(0); return; }
+   var q={structuredQuery:{from:[{collectionId:'referrals'}],where:{compositeFilter:{op:'AND',filters:[
+     {fieldFilter:{field:{fieldPath:'inviterUid'},op:'EQUAL',value:{stringValue:a.uid}}},
+     {fieldFilter:{field:{fieldPath:'counted'},op:'EQUAL',value:{booleanValue:true}}}]}}}};
+   fetch(base()+':runQuery',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+a.idToken},body:JSON.stringify(q)})
+     .then(function(r){ return r.json(); }).then(function(rows){
+       var n=(rows||[]).filter(function(x){ return x.document; }).length; cb(n);
+     }).catch(function(){ cb(0); });
+ }
+ function paint(){
+   var s=S(), a=s.account; if(!a) return;
+   var card=document.getElementById('acctCard'); if(!card) return;
+   if(card.querySelector('#refBox')) return;
+   var box=el('div'); box.id='refBox'; box.style.cssText='margin-top:14px;border-top:1px solid rgba(120,90,70,.12);padding-top:12px';
+   var count=el('div','said',''); count.textContent='0 '+t('of')+' 3 '+t('friends');
+   box.appendChild(count);
+   var note=el('div','tiny muted',t('Three friends, and a session made only for you unlocks.')); note.style.marginTop='6px';
+   box.appendChild(note);
+   var b=el('button','btn small',t('Invite a friend')); b.style.marginTop='10px';
+   b.onclick=function(){
+     var link=location.origin+location.pathname+'?invite='+(s.inviteCode||'');
+     try{ navigator.clipboard.writeText(link); }catch(e){}
+     toast(t('Your link is copied.'));
+     try{ if(navigator.share) navigator.share({title:'Ninthism',text:'',url:link}); }catch(e){}
+   };
+   box.appendChild(b);
+   card.appendChild(box);
+   countFriends(function(n){
+     count.textContent=n+' '+t('of')+' 3 '+t('friends');
+     if(n>=3){ var un=el('div','caps',t('Unlocked')); un.style.marginTop='8px'; box.appendChild(un); }
+   });
+ }
+ function boot(){
+   captureInvite();
+   setTimeout(function(){ ensureProfile(); claimInvite(); markCounted(); paint(); },1500);
+   try{ new MutationObserver(paint).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+   setTimeout(paint,2500);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script></body>
 </html>
 <script src="fb.js?v=1"></script>
