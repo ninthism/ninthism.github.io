@@ -5625,6 +5625,7 @@ if(timer) clearInterval(timer);
 timer=setInterval(tick,1200);
 })();
 </script></body>
+
 <script>/*HDR9*/(function(){
   var SZ=34;
   var css=''+
@@ -5637,17 +5638,23 @@ timer=setInterval(tick,1200);
     'width:100% !important;display:flex !important;align-items:center !important;justify-content:space-between !important;'+
     'padding:0 !important;font-size:15px !important;font-weight:600 !important;letter-spacing:0 !important;}'+
   '#libDoor .chip.on:after,#libDoor .chip:after{content:"\\2039";font-size:19px;line-height:1;color:rgba(90,31,24,0.55);font-weight:400;}';
-  var st=null;
   function apply(){
     if(!document.getElementById('hdr9css')){
-      st=document.createElement('style'); st.id='hdr9css'; st.textContent=css;
+      var st=document.createElement('style'); st.id='hdr9css'; st.textContent=css;
       (document.head||document.documentElement).appendChild(st);
     }
     var b=document.getElementById('birdie');
-    if(b){ b.style.height=SZ+'px'; b.style.width='auto'; }
+    if(!b) return;
+    var gr=document.getElementById('greetRow');
+    if(!gr){ var h1=document.querySelector('h1'); if(h1&&h1.parentElement) gr=h1.parentElement; }
+    if(gr && b.parentElement!==gr){ gr.appendChild(b); }
+    if(gr){ gr.style.display='flex'; gr.style.alignItems='center'; gr.style.justifyContent='space-between'; gr.style.gap='10px'; }
+    b.style.height=SZ+'px'; b.style.width='auto'; b.style.position='static';
+    var br=document.querySelector('.brand'); if(br) br.style.paddingLeft='';
   }
   apply();
-  setInterval(apply,700);
+  setInterval(apply,500);
+  try{ new MutationObserver(apply).observe(document.body,{childList:true,subtree:true}); }catch(e){}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply);
 })();
 </script>
