@@ -4322,9 +4322,9 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     }});
     var a=[]; while(w.nextNode()) a.push(w.currentNode); return a;
   }
-  function translateAll(){
+  function translateAll(root){
     var L=lang();
-    nodes(document.body).forEach(function(n){
+    nodes(root||document.body).forEach(function(n){
       if(n.__en===undefined) n.__en=n.nodeValue;
       var t=n.__en, nt=t;
       if(L!=='en'&&dict()){
@@ -4337,7 +4337,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
       }
       if(nt!==n.nodeValue) n.nodeValue=nt;
     });
-    document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function(el){
+    (root||document).querySelectorAll('[placeholder],[title],[aria-label]').forEach(function(el){
       ['placeholder','title','aria-label'].forEach(function(a){
         var v=el.getAttribute(a); if(!v) return;
         var key='__en_'+a;
@@ -4348,6 +4348,8 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
       });
     });
   }
+  try{ window.__trAll=translateAll; }catch(e){}
+
   var timer=null;
   function queue(){ if(timer) clearTimeout(timer); timer=setTimeout(translateAll,60); }
   function apply(){
@@ -4510,3 +4512,30 @@ html[dir="rtl"] .aff-lbl{font-size:10.5px !important;letter-spacing:.02em !impor
 </style>
 
 <script>/*LANGREADY*/(function(){var n=0;var t=setInterval(function(){n++;var v=document.getElementById('view');if((v&&v.children.length>0)||n>24){clearInterval(t);setTimeout(function(){try{document.documentElement.classList.remove('pre-lang');}catch(e){}},160);}},40);})();</script>
+
+<script>/*TRSYNC*/(function(){
+  function start(){
+    if(!window.__trAll){ setTimeout(start,40); return; }
+    try{
+      var mo=new MutationObserver(function(muts){
+        try{
+          for(var i=0;i<muts.length;i++){
+            var m=muts[i];
+            if(m.type==='childList'){
+              for(var j=0;j<m.addedNodes.length;j++){
+                var n=m.addedNodes[j];
+                if(n.nodeType===1){ window.__trAll(n); }
+                else if(n.nodeType===3 && n.parentElement){ window.__trAll(n.parentElement); }
+              }
+            } else if(m.type==='characterData' && m.target && m.target.parentElement){
+              window.__trAll(m.target.parentElement);
+            }
+          }
+        }catch(e){}
+      });
+      mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+      window.__trSync=mo;
+    }catch(e){}
+  }
+  start();
+})();</script>
