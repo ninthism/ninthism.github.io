@@ -4809,6 +4809,109 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     window.__keyfix=n;
   }catch(e){ window.__keyfix='ERR '+e.message; }
 })();
+</script><script>/*VOICE2*/(function(){
+  var LANGS=['ar','fr','es','pt','ja','zh','ko','it','tr','de'];
+  function lang(){ try{ return localStorage.getItem('ninthism-lang')||'en'; }catch(e){ return 'en'; } }
+  function T(s){
+    var l=lang(); if(l==='en') return s;
+    try{ var d=window.__ND&&window.__ND[l]; if(d&&d[s]) return d[s]; }catch(e){}
+    return s;
+  }
+  function ensureDict(cb){
+    var l=lang(); if(l==='en') return cb&&cb();
+    if(window.__ND&&window.__ND[l]) return cb&&cb();
+    var sc=document.createElement('script'); sc.src='i18n-'+l+'.js?v=10';
+    sc.onload=sc.onerror=function(){ cb&&cb(); };
+    document.head.appendChild(sc);
+  }
+  function db(){
+    return new Promise(function(res,rej){
+      var r=indexedDB.open('ninthism-voice',1);
+      r.onupgradeneeded=function(){ var d=r.result; if(!d.objectStoreNames.contains('takes')) d.createObjectStore('takes',{keyPath:'id'}); };
+      r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); };
+    });
+  }
+  function takes(){
+    return db().then(function(d){ return new Promise(function(res,rej){
+      var tx=d.transaction('takes','readonly'); var q=tx.objectStore('takes').getAll();
+      q.onsuccess=function(){ res((q.result||[]).sort(function(a,b){ return (a.at||0)-(b.at||0); })); };
+      q.onerror=function(){ rej(q.error); };
+    }); });
+  }
+  var audio=null, playing=false, qi=0, q=[], left=0, tm=null, urls=[];
+  function timerMins(){ try{ return +(localStorage.getItem('ninthism-voice-timer')||0); }catch(e){ return 0; } }
+  function stop(){
+    playing=false;
+    if(audio){ try{ audio.pause(); }catch(e){} audio=null; }
+    urls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} }); urls=[];
+    if(tm){ clearInterval(tm); tm=null; }
+    q=[]; qi=0; paint();
+  }
+  function step(){
+    if(!playing) return;
+    if(qi>=q.length){ stop(); return; }
+    var t=q[qi++];
+    var u=URL.createObjectURL(t.blob); urls.push(u);
+    audio=new Audio(u);
+    audio.onended=function(){ try{ URL.revokeObjectURL(u); }catch(e){} step(); };
+    audio.onerror=function(){ step(); };
+    try{ audio.play().catch(function(){}); }catch(e){}
+  }
+  function playAll(){
+    takes().then(function(list){
+      if(!list.length) return;
+      q=list; qi=0; playing=true; paint();
+      var m=timerMins();
+      if(m){ left=m*60; if(tm) clearInterval(tm);
+        tm=setInterval(function(){ left--; if(left<=0) stop(); },1000); }
+      step();
+    }).catch(function(){});
+  }
+  function mk(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function paint(){
+    var box=document.getElementById('vSeq'); if(!box) return;
+    var b=box.querySelector('[data-vseq=play]');
+    if(b){ b.textContent=playing? T('Stop') : T('Play the list'); }
+    var lbl=box.querySelector('[data-vseq=lbl]');
+    if(lbl) lbl.textContent=T('Sleep timer');
+    var sel=box.querySelector('[data-vseq=timer]');
+    if(sel){
+      sel.options[0].textContent=T('No timer');
+      for(var i=1;i<sel.options.length;i++){ sel.options[i].textContent=sel.options[i].value+' '+T('min'); }
+    }
+  }
+  function build(){
+    var card=document.getElementById('voiceCard');
+    if(!card||document.getElementById('vSeq')) return;
+    var box=mk('div'); box.id='vSeq'; box.style.cssText='margin-top:12px';
+    var row=mk('div'); row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+    var play=mk('button','btn small',T('Play the list')); play.setAttribute('data-vseq','play');
+    play.onclick=function(){ if(playing) stop(); else playAll(); };
+    row.appendChild(play);
+    var lbl=mk('div','caps',T('Sleep timer')); lbl.setAttribute('data-vseq','lbl');
+    lbl.style.cssText='margin:14px 0 6px'; box.appendChild(row); box.appendChild(lbl);
+    var sel=document.createElement('select'); sel.setAttribute('data-vseq','timer');
+    sel.style.cssText='width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(120,90,70,.22);background:transparent;font-family:inherit;font-size:14px;color:inherit';
+    [0,15,30,60].forEach(function(m){
+      var o=document.createElement('option'); o.value=m;
+      o.textContent=(m? m+' '+T('min') : T('No timer'));
+      if(timerMins()===m) o.selected=true; sel.appendChild(o);
+    });
+    sel.onchange=function(){ try{ localStorage.setItem('ninthism-voice-timer',sel.value); }catch(e){} };
+    box.appendChild(sel);
+    var after=card.querySelector('[data-act="voNew"]');
+    if(after&&after.parentNode) after.parentNode.parentNode.insertBefore(box, after.parentNode.nextSibling);
+    else card.appendChild(box);
+  }
+  function loop(){ build(); }
+  function boot(){
+    try{ var v=document.getElementById('view'); if(v) new MutationObserver(loop).observe(v,{childList:true,subtree:true}); }catch(e){}
+    ensureDict(function(){ loop(); });
+    loop(); setTimeout(loop,600); setTimeout(loop,1800);
+    document.addEventListener('click',function(){ setTimeout(loop,60); },true);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script></body>
 </html>
 <script src="fb.js?v=1"></script>
