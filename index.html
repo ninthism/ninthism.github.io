@@ -1978,7 +1978,7 @@ function affsCard(){
   return `<div class="card tight" data-act="nav" data-k="affs" style="cursor:pointer">
     <div class="row"><div><div class="caps">Affirmations</div>
       <h2 style="font-size:18px">${sets.length?sets.length+' set'+(sets.length===1?'':'s')+' · '+n+' line'+(n===1?'':'s'):'Your lines, in sets'}</h2>
-      <div class="tiny muted">Play a set, or shuffle it</div></div><div class="icon-btn">›</div></div></div>`;
+      <div class="tiny muted">Play a set, or shuffle it</div></div><div class="icon-btn">›</div></div><div class="chip-row" style="margin-top:10px"><button class="chip" id="libChip" data-act="libOpen">Library</button></div></div>`;
 }
 function setsData(){ S.sets=S.sets||[]; return S.sets; }
 function setById(id){ return setsData().find(x=>x.id===id)||null; }
@@ -4973,6 +4973,10 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
      if(a==='add'){ var i=+b.getAttribute('data-i'); var ln=lines()[i]; if(ln) add(L(ln)); return; }
    });
  };
+ function labelChip(){
+   try{ var c=document.getElementById('libChip'); if(c&&!c.dataset.done){ c.textContent=T('Add from the library'); c.dataset.done='1'; } }catch(e){}
+ }
+ setInterval(labelChip,900); setTimeout(labelChip,400); setTimeout(labelChip,1500);
  document.addEventListener('click',function(e){
    var b=e.target.closest?e.target.closest('[data-act="libOpen"]'):null; if(!b) return;
    e.preventDefault(); e.stopPropagation(); window.openLibrary();
