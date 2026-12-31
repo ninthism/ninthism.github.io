@@ -4144,9 +4144,9 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
   
   
   var DICT={};
-  var LANGS=[['en','English'],['ar','\u0627\u0644\u0639\u0631\u0628\u064a\u0629'],['fr','Fran\u00e7ais'],['es','Espa\u00f1ol'],['pt','Portugu\u00eas'],['ja','\u65e5\u672c\u8a9e'],['zh','\u4e2d\u6587'],['ko','\ud55c\uad6d\uc5b4'],['it','Italiano'],['tr','T\u00fcrk\u00e7e']];
-  var SHORT={en:'EN',ar:'AR',fr:'FR',es:'ES',pt:'PT',ja:'JA',zh:'\u4e2d',ko:'\ud55c',it:'IT',tr:'TR'};
-  var LOC={en:'en-GB',ar:'ar-EG-u-nu-latn',fr:'fr-FR',es:'es-ES',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR',it:'it-IT',tr:'tr-TR'};
+  var LANGS=[['en','English'],['ar','\u0627\u0644\u0639\u0631\u0628\u064a\u0629'],['fr','Fran\u00e7ais'],['es','Espa\u00f1ol'],['pt','Portugu\u00eas'],['ja','\u65e5\u672c\u8a9e'],['zh','\u4e2d\u6587'],['ko','\ud55c\uad6d\uc5b4'],['it','Italiano'],['tr','T\u00fcrk\u00e7e'],['de','Deutsch']];
+  var SHORT={en:'EN',ar:'AR',fr:'FR',es:'ES',pt:'PT',ja:'JA',zh:'\u4e2d',ko:'\ud55c',it:'IT',tr:'TR',de:'DE'};
+  var LOC={en:'en-GB',ar:'ar-EG-u-nu-latn',fr:'fr-FR',es:'es-ES',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR',it:'it-IT',tr:'tr-TR',de:'de-DE'};
   var SKIP='textarea,input,script,style,.a-field,.user-text,#langPill';
   function lang(){ try{ return localStorage.getItem('ninthism-lang')||'en'; }catch(e){ return 'en'; } }
   function dict(){ var l=lang(); if(DICT[l]) return DICT[l]; try{ if(window.__ND&&window.__ND[l]){ DICT[l]=window.__ND[l]; return DICT[l]; } }catch(e){} return null; }
@@ -4359,7 +4359,33 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     [/^(\d+)s$/, function(m){ return m[1]+'s'; }],
     [/^(\d+) \u00b7 (.*)$/, function(m){ return m[1]+' \u00b7 '+tr(m[2]); }]
   ];
-  var RULES={ar:AR_RULES,fr:FR_RULES,es:ES_RULES,pt:PT_RULES,ja:JA_RULES,zh:ZH_RULES,ko:KO_RULES,it:IT_RULES,tr:TR_RULES};
+  function DE_PHASE(s){ return s==='New moon'?'Neumond':s==='Full moon'?'Vollmond':s==='First quarter'?'Erstes Viertel':s==='Last quarter'?'Letztes Viertel':s; }
+  var DE_RULES=[
+    [/^(New moon|First quarter|Full moon|Last quarter) \u00b7 (\d+)% lit$/, function(m){ return DE_PHASE(m[1])+' \u00b7 '+m[2]+' % hell'; }],
+    [/^(New moon|First quarter|Full moon|Last quarter) (\d+) (\S+)$/, function(m){ return DE_PHASE(m[1])+' '+m[2]+' '+tokenPass(m[3]); }],
+    [/^(New moon|First quarter|Full moon|Last quarter)$/, function(m){ return DE_PHASE(m[1]); }],
+    [/^(\d+)% lit \u00b7 new moon (\d+) (\S+) \u00b7 full moon (\d+) (\S+)$/, function(m){ return m[1]+' % hell \u00b7 Neumond '+m[2]+' '+tokenPass(m[3])+' \u00b7 Vollmond '+m[4]+' '+tokenPass(m[5]); }],
+    [/^(\d+) goals? \u00b7 (\d+) on the proof wall \u00b7 (\d+) signs \u00b7 (\d+) what I want \u00b7 (\d+) letting go$/, function(m){ return m[1]+' Ziele \u00b7 '+m[2]+' an der Beweiswand \u00b7 '+m[3]+' Zeichen \u00b7 '+m[4]+' was ich will \u00b7 '+m[5]+' losgelassen'; }],
+    [/^(\d+) numbers? kept \u00b7 the one that follows you is (\d+) \((\d+)\u00d7\)$/, function(m){ return m[1]+' Zahlen behalten \u00b7 die, die dir folgt, ist '+m[2]+' ('+m[3]+'\u00d7)'; }],
+    [/^(\d+) of 4 done( \u00b7 (\d+)-day streak)?$/, function(m){ return m[1]+' von 4 erledigt'+(m[3]? ' \u00b7 '+m[3]+'-Tage-Serie':''); }],
+    [/^(\d+) of 55 repeats today$/, function(m){ return m[1]+' von 55 Wiederholungen heute'; }],
+    [/^(\d+) of 3 written$/, function(m){ return m[1]+' von 3 geschrieben'; }],
+    [/^(\d+) of (\d+) done$/, function(m){ return m[1]+' von '+m[2]+' erledigt'; }],
+    [/^(\d+) of (\d+) written$/, function(m){ return m[1]+' von '+m[2]+' geschrieben'; }],
+    [/^(\d+) of (\d+) today( \u00b7 day (.+))?$/, function(m){ return m[1]+' von '+m[2]+' heute'+(m[4]? ' \u00b7 Tag '+m[4]:''); }],
+    [/^(\d+) of (\d+)$/, function(m){ return m[1]+' von '+m[2]; }],
+    [/^(\d+) taps$/, function(m){ return m[1]+' Ber\u00fchrungen'; }],
+    [/^(\d+) pages?$/, function(m){ return m[1]+' Seiten'; }],
+    [/^(\d+) days? ago$/, function(m){ return 'vor '+m[1]+' Tagen'; }],
+    [/^(\d+) days? from today$/, function(m){ return m[1]+' Tage ab heute'; }],
+    [/^(\d+) released$/, function(m){ return m[1]+' losgelassen'; }],
+    [/^(\d+) intentions? open$/, function(m){ return m[1]+' offene Absichten'; }],
+    [/^You wrote this about (\d+) months? ago\.$/, function(m){ return 'Du hast das vor etwa '+m[1]+' Monaten geschrieben.'; }],
+    [/^(\d+)s of (\d+)$/, function(m){ return m[1]+'s von '+m[2]; }],
+    [/^(\d+)s$/, function(m){ return m[1]+'s'; }],
+    [/^(\d+) \u00b7 (.*)$/, function(m){ return m[1]+' \u00b7 '+tr(m[2]); }]
+  ];
+  var RULES={ar:AR_RULES,fr:FR_RULES,es:ES_RULES,pt:PT_RULES,ja:JA_RULES,zh:ZH_RULES,ko:KO_RULES,it:IT_RULES,tr:TR_RULES,de:DE_RULES};
   var TOKENS=null;
   function tokenize(){
     if(TOKENS) return TOKENS;
