@@ -4926,7 +4926,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
  function toast(m){ try{ (0,eval)('toast')(m); }catch(e){} }
  var cur='abundance', sub='romantic', wrap=null;
  function close(){ if(wrap){ wrap.remove(); wrap=null; } }
- function add(text){ var s=S(); s.affs=s.affs||[]; s.affs.push(text); save(); toast(T('Added')); }
+ function add(text){ var s=S(); s.affs=s.affs||[]; s.affs.push(text); save(); render(); toast(T('Added')); }
  function lines(){
    if(cur==='sp'){ var g=D.sp.groups.filter(function(x){return x.id===sub;})[0]; return g? g.lines:[]; }
    var t=D.themes.filter(function(x){return x.id===cur;})[0]; return t? t.lines:[];
