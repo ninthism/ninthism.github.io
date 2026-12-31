@@ -5572,16 +5572,23 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
    var pill=document.getElementById('langPill');
    if(pill&&pill.parentNode===hdr){ hdr.insertBefore(wrap,pill); }
    else if(brand.parentNode===hdr) hdr.insertBefore(wrap, brand.nextSibling);
-   try{
-     brand.style.order='1'; wrap.style.order='2';
-     if(pill) pill.style.order='3';
-     var ta=hdr.querySelector('.top-actions'); if(ta) ta.style.order='4';
-   }catch(e){}
    if(!wrap.parentNode){ if(brand.parentNode) brand.parentNode.appendChild(wrap); else return; }
  }
- function loop(){ try{ build(); }catch(e){} }
+ function applyOrder(){
+   try{
+     var hdr=document.querySelector('header.top'); if(!hdr) return;
+     var brand=hdr.querySelector('.brand'), lu=document.getElementById('lockup');
+     var pill=document.getElementById('langPill'), ta=hdr.querySelector('.top-actions');
+     if(brand) brand.style.order='1';
+     if(lu) lu.style.order='2';
+     if(pill) pill.style.order='3';
+     if(ta) ta.style.order='4';
+   }catch(e){}
+ }
+ function loop(){ try{ build(); applyOrder(); }catch(e){} }
  try{ new MutationObserver(loop).observe(document.body,{childList:true,subtree:true}); }catch(e){}
  setTimeout(loop,500); setTimeout(loop,1500); setTimeout(loop,2600);
+ setInterval(applyOrder,1200);
 })();
 </script></body>
 </html>
