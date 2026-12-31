@@ -4306,7 +4306,11 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
   JA_RULES.push([/^Square (\d+)$/, function(m){ return 'マス '+m[1]; }]);
   ZH_RULES.push([/^Square (\d+)$/, function(m){ return '\u7b2c '+m[1]+' \u683c'; }]);
   KO_RULES.push([/^Square (\d+)$/, function(m){ return m[1]+'\ubc88 \uce78'; }]);
+  function IT_PHASE(s){ return s==='New moon'?'luna nuova':s==='Full moon'?'luna piena':s==='First quarter'?'primo quarto':s==='Last quarter'?'ultimo quarto':s; }
   var IT_RULES=[
+    [/^(New moon|First quarter|Full moon|Last quarter) \u00b7 (\d+)% lit$/, function(m){ return IT_PHASE(m[1])+' \u00b7 '+m[2]+'% illuminato'; }],
+    [/^(New moon|First quarter|Full moon|Last quarter) (\d+) (\S+)$/, function(m){ return IT_PHASE(m[1])+' '+m[2]+' '+tokenPass(m[3]); }],
+    [/^(New moon|First quarter|Full moon|Last quarter)$/, function(m){ return IT_PHASE(m[1]); }],
     [/^(\d+)% lit \u00b7 new moon (\d+) (\S+) \u00b7 full moon (\d+) (\S+)$/, function(m){ return m[1]+'% illuminato \u00b7 luna nuova '+m[2]+' '+tokenPass(m[3])+' \u00b7 luna piena '+m[4]+' '+tokenPass(m[5]); }],
     [/^(\d+) goals? \u00b7 (\d+) on the proof wall \u00b7 (\d+) signs \u00b7 (\d+) what I want \u00b7 (\d+) letting go$/, function(m){ return m[1]+' obiettivi \u00b7 '+m[2]+' sulle prove \u00b7 '+m[3]+' segni \u00b7 '+m[4]+' ci\u00f2 che voglio \u00b7 '+m[5]+' lasciati andare'; }],
     [/^(\d+) numbers? kept \u00b7 the one that follows you is (\d+) \((\d+)\u00d7\)$/, function(m){ return m[1]+' numeri conservati \u00b7 quello che ti segue \u00e8 '+m[2]+' ('+m[3]+'\u00d7)'; }],
