@@ -4735,27 +4735,42 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
 </script><script>/*KEYFIX*/(function(){
   try{
     function p2(n){ return (n<10?'0':'')+n; }
+    function clean(k){ return String(k).replace(/[\u200e\u200f\u061c\u202a-\u202e]/g,'').replace(/\s+/g,'').replace(/[.\/]+$/,''); }
     function iso(k){
-      var m;
-      if(/^\d{4}-\d{2}-\d{2}$/.test(k)) return k;
-      if((m=/^(\d{4})[.\/](\d{1,2})[.\/](\d{1,2})$/.exec(k))) return m[1]+'-'+p2(+m[2])+'-'+p2(+m[3]);
-      if((m=/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})$/.exec(k))){ var a=+m[1],b=+m[2],y=+m[3],d,mo;
-        if(a>12&&b<=12){ d=a; mo=b; } else if(b>12&&a<=12){ d=b; mo=a; } else { d=a; mo=b; }
-        if(mo<1||mo>12||d<1||d>31) return null;
-        return y+'-'+p2(mo)+'-'+p2(d); }
+      var c=clean(k), m;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(c)) return c;
+      if((m=/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})$/.exec(c))){ var mo=+m[2],d=+m[3]; if(mo>=1&&mo<=12&&d>=1&&d<=31) return m[1]+'-'+p2(mo)+'-'+p2(d); return null; }
+      if((m=/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/.exec(c))){ var a=+m[1],b=+m[2],y=+m[3],dd,mm;
+        if(a>12&&b<=12){ dd=a; mm=b; } else if(b>12&&a<=12){ dd=b; mm=a; } else { dd=a; mm=b; }
+        if(mm<1||mm>12||dd<1||dd>31) return null;
+        return y+'-'+p2(mm)+'-'+p2(dd); }
+      if((m=/^(\d{4})[.\/-](\d{1,2})$/.exec(c))){ var m2=+m[2]; if(m2>=1&&m2<=12) return m[1]+'-'+p2(m2); return null; }
       return null;
+    }
+    function mergeInto(dst,src){
+      if(typeof dst==='number'&&typeof src==='number') return dst+src;
+      if(Array.isArray(dst)&&Array.isArray(src)){
+        var out=dst.slice();
+        for(var i=0;i<src.length;i++){ var a=String(out[i]==null?'':out[i]).trim(), b=String(src[i]==null?'':src[i]).trim(); if(!a&&b) out[i]=src[i]; }
+        return out;
+      }
+      if(dst&&src&&typeof dst==='object'&&typeof src==='object'&&!Array.isArray(dst)&&!Array.isArray(src)){
+        var o={}; Object.keys(dst).forEach(function(k){o[k]=dst[k]});
+        Object.keys(src).forEach(function(k){ o[k]= (o[k]===undefined)?src[k]:mergeInto(o[k],src[k]); });
+        return o;
+      }
+      return dst;
     }
     var S=(0,eval)('S'); if(!S||typeof S!=='object') return;
     var n=0;
     (function walk(o,depth){
       if(!o||typeof o!=='object'||depth>5) return;
-      if(Object.prototype.toString.call(o)==='[object Array]'){ for(var i=0;i<o.length;i++) walk(o[i],depth+1); return; }
+      if(Array.isArray(o)){ for(var i=0;i<o.length;i++) walk(o[i],depth+1); return; }
       Object.keys(o).forEach(function(k){
-        var v=o[k]; var nk=iso(k);
+        var v=o[k], nk=iso(k);
         if(nk&&nk!==k){
           if(!Object.prototype.hasOwnProperty.call(o,nk)){ o[nk]=v; delete o[k]; n++; }
-          else if(typeof v==='number'&&typeof o[nk]==='number'){ o[nk]=o[nk]+v; delete o[k]; n++; }
-          else { delete o[k]; n++; }
+          else { o[nk]=mergeInto(o[nk],v); delete o[k]; n++; }
         }
         walk(v,depth+1);
       });
@@ -4763,7 +4778,8 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     if(n){ try{ (0,eval)('save()'); }catch(e){} try{ if(typeof render==='function') render(); }catch(e){} }
     window.__keyfix=n;
   }catch(e){ window.__keyfix='ERR '+e.message; }
-})();</script></body>
+})();
+</script></body>
 </html>
 <script src="fb.js?v=1"></script>
 <script>/*AFFCOUNT*/(function(){
