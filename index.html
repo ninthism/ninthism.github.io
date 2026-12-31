@@ -4154,7 +4154,7 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     if(l==='en'||DICT[l]){ try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     if(window.__ND&&window.__ND[l]){ DICT[l]=window.__ND[l]; try{window.__langReady=true;}catch(e){} return cb&&cb(); }
     var sc=document.createElement('script');
-    sc.src='i18n-'+l+'.js?v=7';
+    sc.src='i18n-'+l+'.js?v=8';
     sc.async=true;
     sc.onload=function(){ try{ if(window.__ND&&window.__ND[l]) DICT[l]=window.__ND[l]; }catch(e){} try{window.__langReady=true;}catch(e){} cb&&cb(); };
     sc.onerror=function(){ try{window.__langReady=true;}catch(e){} cb&&cb(); };
@@ -4387,6 +4387,14 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
     [/^(\d+) \u00b7 (.*)$/, function(m){ return m[1]+' \u00b7 '+tr(m[2]); }]
   ];
   var RULES={ar:AR_RULES,fr:FR_RULES,es:ES_RULES,pt:PT_RULES,ja:JA_RULES,zh:ZH_RULES,ko:KO_RULES,it:IT_RULES,tr:TR_RULES,de:DE_RULES};
+  [AR_RULES,FR_RULES,ES_RULES,PT_RULES,JA_RULES,ZH_RULES,KO_RULES,IT_RULES,TR_RULES,DE_RULES].forEach(function(A){
+    A.unshift([/^Day (\d+) of (\d+)$/, function(m){ var T=TPL2[lang()]; return T? T.dayof.replace('{a}',m[1]).replace('{b}',m[2]) : m[0]; }]);
+    A.unshift([/^(\d+) days? with this method$/, function(m){ var T=TPL2[lang()]; return T? T.daysmeth.replace('{a}',m[1]) : m[0]; }]);
+    A.unshift([/^Saved (.+)$/, function(m){ var T=TPL[lang()]; return T? tplFill(T.saved,m[1]) : m[0]; }]);
+    A.unshift([/^Next: (.+)$/, function(m){ var T=TPL[lang()]; return T? tplFill(T.next,m[1]) : m[0]; }]);
+    A.unshift([/^Nothing yet for \u201c(.+)\u201d\.$/, function(m){ var T=TPL[lang()]; return T? tplFill(T.nothing,m[1]) : m[0]; }]);
+    A.unshift([/^You wrote this about (\d+) months? ago \u00b7 and it came true\.$/, function(m){ var T=TPL[lang()]; return T? tplFill(T.wrotecame,m[1]) : m[0]; }]);
+  });
   var TOKENS=null;
   function tokenize(){
     if(TOKENS) return TOKENS;
