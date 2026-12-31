@@ -5569,7 +5569,9 @@ updateSleepLeft();if('serviceWorker' in navigator){ navigator.serviceWorker.regi
    bird.style.cssText='height:22px;width:auto;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 220ms ease;flex:0 0 auto';
    bird.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); chirp(); nudge(); },true);
    wrap.appendChild(mono); wrap.appendChild(bird);
-   if(brand.parentNode===hdr) hdr.insertBefore(wrap, brand.nextSibling);
+   var pill=document.getElementById('langPill');
+   if(pill&&pill.parentNode===hdr){ hdr.insertBefore(wrap,pill); }
+   else if(brand.parentNode===hdr) hdr.insertBefore(wrap, brand.nextSibling);
    else brand.parentNode.appendChild(wrap);
  }
  function loop(){ try{ build(); }catch(e){} }
