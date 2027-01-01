@@ -1192,7 +1192,8 @@ function screenSound(){
 }
 
 function screenJournals(){
-  const n=jcount(); const past=Object.keys(S.journal||{}).filter(k=>k!==todayKey()&&((S.journal||{})[k]||'').trim()).sort().reverse();
+  const n=jcount(); const tk=todayKey(); const tt=((S.journal||{})[tk]||'').trim();
+  const past=(tt?[tk]:[]).concat(Object.keys(S.journal||{}).filter(k=>k!==tk&&((S.journal||{})[k]||'').trim()).sort().reverse());
   return `<h1>Journals</h1><p class="sub">Write it as if it already happened.</p>
   <div class="grid2">
     <button class="card tight" data-act="jToday" style="text-align:left;cursor:pointer"><div class="caps">Today</div><h2>${jtext(todayKey()).trim()?'Keep writing':'New entry'}</h2><div class="tiny muted">${n?n+' day'+(n===1?'':'s')+' written':'A page for every day'}</div></button>
@@ -2256,8 +2257,8 @@ document.addEventListener('click',e=>{
   if(act==='lOpen'){ LETTER=t.dataset.id||null; nav('letter'); return; }
   if(act==='lBack'){ LETTER=null; nav('letters'); return; }
   if(act==='lSeal'){ const l=LETTER?letter(LETTER):null; if(!l) return;
-    if(!(l.body||'').trim()){ toast('Write something first'); return; }
-    if(!l.openOn||l.openOn<=todayKey()){ toast('Choose a day in the future'); return; }
+    if(!(l.body||'').trim()){ toast((window.tr?tr('Write something first'):'Write something first')); return; }
+    if(!l.openOn||l.openOn<=todayKey()){ toast((window.tr?tr('Choose a day in the future'):'Choose a day in the future')); return; }
     l.sealed=true; save(); render(); window.scrollTo(0,0); toast('Sealed until '+ltDay(l.openOn)); return; }
   if(act==='lDel'){ const l=LETTER?letter(LETTER):null; if(!l) return;
     if(!confirm('Delete this letter? It cannot be recovered.')) return;
