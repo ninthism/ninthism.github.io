@@ -5556,6 +5556,44 @@ timer=setInterval(tick,1200);
   header.top .top-actions{flex:1 0 100%;justify-content:flex-end;overflow:visible}
 }
 </style>
+<script>/*BINGOSHEET*/
+(function(){
+  function sheetEl(){ return document.getElementById('sheet'); }
+  function innerEl(){ return document.getElementById('sheetInner'); }
+  function saveBtn(){ return document.querySelector('[data-act="bSaveCell"]'); }
+  function visibleBottom(){
+    var vv=window.visualViewport;
+    return vv ? (vv.height + (vv.offsetTop||0)) : window.innerHeight;
+  }
+  function reset(){
+    var s=sheetEl(), i=innerEl();
+    if(s){ s.style.alignItems=''; s.style.paddingTop=''; }
+    if(i){ i.style.maxHeight=''; i.style.overflowY=''; i.style.webkitOverflowScrolling=''; }
+  }
+  function lift(){
+    var ta=document.getElementById('bText'); if(!ta) return;
+    var b=saveBtn(); if(!b) return;
+    var bottom=visibleBottom();
+    var r=b.getBoundingClientRect();
+    if(r.bottom > bottom-12 || r.top < 12){
+      var s=sheetEl(), i=innerEl();
+      if(s){ s.style.alignItems='flex-start'; s.style.paddingTop='8px'; }
+      if(i){ i.style.maxHeight=Math.max(240, Math.round(bottom-16))+'px'; i.style.overflowY='auto'; i.style.webkitOverflowScrolling='touch'; }
+      try{ b.scrollIntoView({block:'center'}); }catch(e){ b.scrollIntoView(); }
+    }
+  }
+  document.addEventListener('focusin',function(e){
+    if(e.target && e.target.id==='bText'){ setTimeout(lift,350); setTimeout(lift,750); }
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.target && e.target.id==='bText' && e.key==='Enter' && !e.shiftKey){
+      var b=saveBtn(); if(b){ e.preventDefault(); b.click(); }
+    }
+  },true);
+  if(window.visualViewport){ try{ window.visualViewport.addEventListener('resize',function(){ setTimeout(lift,120); }); }catch(e){} }
+  setInterval(function(){ if(!document.getElementById('bText')) reset(); },500);
+})();
+</script>
 </body>
 
 
